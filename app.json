@@ -19,6 +19,7 @@
         "ACCESS_FINE_LOCATION"
       ]
     },
+    "newArchEnabled": false,
     "web": {
       "bundler": "metro",
       "output": "static"

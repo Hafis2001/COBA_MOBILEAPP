@@ -56,7 +56,7 @@ index d86e4f5..c7ed482 100644
  }
 \ No newline at end of file
 diff --git a/node_modules/react-native-bluetooth-escpos-printer/android/src/main/java/cn/jystudio/bluetooth/RNBluetoothManagerModule.java b/node_modules/react-native-bluetooth-escpos-printer/android/src/main/java/cn/jystudio/bluetooth/RNBluetoothManagerModule.java
-index dd5d33e..bcdf209 100644
+index dd5d33e..1144bbf 100644
 --- a/node_modules/react-native-bluetooth-escpos-printer/android/src/main/java/cn/jystudio/bluetooth/RNBluetoothManagerModule.java
 +++ b/node_modules/react-native-bluetooth-escpos-printer/android/src/main/java/cn/jystudio/bluetooth/RNBluetoothManagerModule.java
 @@ -10,8 +10,8 @@ import android.content.Intent;
@@ -70,3 +70,20 @@ index dd5d33e..bcdf209 100644
  import android.util.Log;
  import android.widget.Toast;
  import com.facebook.react.bridge.*;
+@@ -81,9 +81,13 @@ public class RNBluetoothManagerModule extends ReactContextBaseJavaModule
+         this.mService = bluetoothService;
+         this.mService.addStateObserver(this);
+         // Register for broadcasts when a device is discovered
+-        IntentFilter filter = new IntentFilter(BluetoothDevice.ACTION_FOUND);
+-        filter.addAction(BluetoothAdapter.ACTION_DISCOVERY_FINISHED);
+-        this.reactContext.registerReceiver(discoverReceiver, filter);
++        try {
++            IntentFilter filter = new IntentFilter(BluetoothDevice.ACTION_FOUND);
++            filter.addAction(BluetoothAdapter.ACTION_DISCOVERY_FINISHED);
++            this.reactContext.registerReceiver(discoverReceiver, filter);
++        } catch (Exception e) {
++            Log.e(TAG, "Failed to register receiver on startup", e);
++        }
+     }
+ 
+     @Override
