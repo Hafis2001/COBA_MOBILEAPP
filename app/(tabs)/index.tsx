@@ -130,11 +130,7 @@ export default function OrdersScreen() {
       <FlatList
         data={orders}
         renderItem={renderOrderItem}
-AppData/
-Desktop/
-.gemini/
-node_modules/
-.expo/        keyExtractor={(item) => item.id.toString()}
+        keyExtractor={(item) => item.id.toString()}
         contentContainerStyle={[styles.listContent, { paddingBottom: 140 + insets.bottom }]}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={Colors.primary} />}
         ListEmptyComponent={
