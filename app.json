@@ -6,21 +6,11 @@
     "orientation": "portrait",
     "scheme": "coba",
     "userInterfaceStyle": "light",
-    "icon": "./assets/images/icon.png",
-    "splash": {
-      "image": "./assets/images/splash.png",
-      "resizeMode": "contain",
-      "backgroundColor": "#800020"
-    },
     "ios": {
       "supportsTablet": true
     },
     "android": {
       "package": "com.coba.app",
-      "adaptiveIcon": {
-        "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#800020"
-      },
       "permissions": [
         "BLUETOOTH",
         "BLUETOOTH_ADMIN",
